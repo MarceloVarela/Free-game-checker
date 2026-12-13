@@ -16,11 +16,13 @@ here to read. It never updates itself: it changes only when you change these fil
 
 ## Install
 
-1. Open `chrome://extensions` and turn on **Developer mode** (top right).
-2. Click **Load unpacked** and pick this folder (`Desktop\free-game-grabber`).
-3. Pin its icon (puzzle piece → pin). Within a minute it checks every store and claims what's free.
+1. Get the files: `git clone https://github.com/MarceloVarela/Free-game-checker.git`, or **Code → Download ZIP** on
+   GitHub and unzip it. Keep the folder where it is: Chrome loads the extension from it.
+2. Open `chrome://extensions` and turn on **Developer mode** (top right).
+3. Click **Load unpacked** and pick the folder that has `manifest.json` in it.
+4. Pin its icon (puzzle piece → pin). Within a minute it checks every store and claims what's free.
 
-After changing a file, click the reload arrow on its card in `chrome://extensions`.
+After changing a file (or a `git pull`), click the reload arrow on its card in `chrome://extensions`.
 
 ## When it runs
 
