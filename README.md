@@ -168,3 +168,7 @@ The popup's **Activity** log says what each store answered and what each claim t
 Facts about the stores' pages (selectors, labels, endpoints, answers) were learned from
 [spin311/epic-free-games-claim](https://github.com/spin311/epic-free-games-claim) (GPL-3.0) and from the stores' own pages.
 The code here is written from scratch.
+
+## License
+
+MIT: see [LICENSE](LICENSE).

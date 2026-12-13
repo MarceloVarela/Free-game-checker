@@ -2,6 +2,7 @@
   "name": "free-game-grabber",
   "version": "2.0.0",
   "private": true,
+  "license": "MIT",
   "description": "A local Chrome extension that claims free games on Epic, Steam, GOG and IndieGala, and tells you about free ones on Humble and Xbox. No dependencies.",
   "type": "module",
   "scripts": {
