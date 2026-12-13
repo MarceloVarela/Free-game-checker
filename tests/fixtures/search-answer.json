@@ -1,0 +1,80 @@
+{
+  "_note": "Hand-made, in the shape of the answer to lib/search.js FREE_SALES_QUERY (Epic's real search can't be fetched outside a browser).",
+  "data": {
+    "Catalog": {
+      "searchStore": {
+        "elements": [
+          {
+            "title": "Paid Game On Sale",
+            "id": "offer1",
+            "namespace": "aaaa1111bbbb2222",
+            "offerType": "BASE_GAME",
+            "productSlug": "paid-game",
+            "categories": [{ "path": "games" }, { "path": "games/edition/base" }],
+            "offerMappings": [],
+            "catalogNs": { "mappings": [{ "pageSlug": "paid-game" }] },
+            "keyImages": [{ "type": "OfferImageWide", "url": "https://cdn1.epicgames.com/offer/paid-game-wide.jpg" }],
+            "price": { "totalPrice": { "discountPrice": 0, "originalPrice": 1999 }, "lineOffers": [{ "appliedRules": [{ "endDate": "2026-12-19T16:00:00.000Z" }] }] },
+            "promotions": { "promotionalOffers": [{ "promotionalOffers": [{ "startDate": "2026-12-10T16:00:00.000Z", "endDate": "2026-12-19T16:00:00.000Z", "discountSetting": { "discountPercentage": 0 } }] }] }
+          },
+          {
+            "title": "Paid Game - Story DLC",
+            "id": "offer2",
+            "namespace": "aaaa1111bbbb2222",
+            "offerType": "DLC",
+            "productSlug": null,
+            "categories": [{ "path": "addons" }, { "path": "addons/durable" }],
+            "offerMappings": [{ "pageSlug": "paid-game--story-dlc", "pageType": "offer" }],
+            "catalogNs": { "mappings": [] },
+            "keyImages": [],
+            "price": { "totalPrice": { "discountPrice": 0, "originalPrice": 499 }, "lineOffers": [{ "appliedRules": [{ "endDate": "2026-12-20T16:00:00.000Z" }] }] },
+            "promotions": { "promotionalOffers": [] }
+          },
+          {
+            "title": "Gem Pack",
+            "id": "offer3",
+            "namespace": "aaaa1111bbbb2222",
+            "offerType": "ADD_ON",
+            "productSlug": "gem-pack",
+            "categories": [{ "path": "addons" }, { "path": "addons/consumable" }],
+            "price": { "totalPrice": { "discountPrice": 0, "originalPrice": 99 } }
+          },
+          {
+            "title": "Always Free Game",
+            "id": "offer4",
+            "namespace": "cccc3333",
+            "offerType": "BASE_GAME",
+            "productSlug": "always-free",
+            "price": { "totalPrice": { "discountPrice": 0, "originalPrice": 0 } }
+          },
+          {
+            "title": "Phone Game",
+            "id": "offer5",
+            "namespace": "dddd4444",
+            "offerType": "BASE_GAME",
+            "productSlug": "phone-game-android-a1b2c3",
+            "price": { "totalPrice": { "discountPrice": 0, "originalPrice": 999 } }
+          },
+          {
+            "title": "A Demo",
+            "id": "offer6",
+            "namespace": "eeee5555",
+            "offerType": "DEMO",
+            "productSlug": "a-demo",
+            "price": { "totalPrice": { "discountPrice": 0, "originalPrice": 999 } }
+          },
+          {
+            "title": "Sale That Ended",
+            "id": "offer7",
+            "namespace": "ffff6666",
+            "offerType": "BASE_GAME",
+            "productSlug": "ended-sale",
+            "price": { "totalPrice": { "discountPrice": 0, "originalPrice": 999 } },
+            "promotions": { "promotionalOffers": [{ "promotionalOffers": [{ "startDate": "2026-12-01T16:00:00.000Z", "endDate": "2026-12-08T16:00:00.000Z" }] }] }
+          }
+        ],
+        "paging": { "count": 7, "total": 7 }
+      }
+    }
+  }
+}

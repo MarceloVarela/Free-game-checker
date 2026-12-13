@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Epic Free Games Claimer</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="../icons/32.png" alt="" width="20" height="20">
+    <h1>Epic Free Games</h1>
+    <span id="login" class="chip"></span>
+  </header>
+
+  <div id="banner" class="banner" hidden>
+    <p id="banner-text"></p>
+    <button id="login-btn" type="button">Log in to Epic</button>
+  </div>
+
+  <section>
+    <h2>Free now</h2>
+    <div id="now" class="list"></div>
+  </section>
+
+  <section id="elsewhere-section" hidden>
+    <h2 id="elsewhere-title">Free elsewhere</h2>
+    <p class="hint">Epic's promotion isn't active for your country. These are checked daily and claimed if that changes.</p>
+    <div id="elsewhere" class="list"></div>
+  </section>
+
+  <section id="coming-section" hidden>
+    <h2>Coming next</h2>
+    <div id="coming" class="list"></div>
+  </section>
+
+  <div class="actions">
+    <button id="check" type="button" class="primary">Check &amp; claim now</button>
+    <button id="claim-tab" type="button" hidden>Claim the game in this tab</button>
+  </div>
+  <p id="action-note" class="note" hidden></p>
+
+  <details id="settings">
+    <summary>Settings</summary>
+    <form id="settings-form">
+      <label class="row"><input type="checkbox" name="auto"> Claim automatically</label>
+      <label class="row">Check every
+        <select name="intervalHours">
+          <option value="3">3 hours</option>
+          <option value="6">6 hours</option>
+          <option value="12">12 hours</option>
+          <option value="24">24 hours</option>
+        </select>
+      </label>
+      <label class="row">Your Epic account's country <select name="country"></select></label>
+      <label class="row"><input type="checkbox" name="claimDlc"> Also claim free DLC</label>
+      <label class="row"><input type="checkbox" name="notifyClaimed"> Notify me when something is claimed</label>
+      <label class="row"><input type="checkbox" name="notifyElsewhere"> Tell me about free games my country doesn't get</label>
+      <p class="hint">Drop times come from Epic's feed; checks also run when Chrome starts.</p>
+    </form>
+  </details>
+
+  <details id="history-box">
+    <summary id="history-title">Claimed so far</summary>
+    <ul id="history"></ul>
+  </details>
+
+  <footer>
+    <div id="last-run"></div>
+    <details>
+      <summary>Activity</summary>
+      <pre id="log"></pre>
+    </details>
+  </footer>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

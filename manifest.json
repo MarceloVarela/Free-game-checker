@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "Epic Free Games Claimer (local)",
+  "short_name": "Epic Claimer",
+  "version": "1.0.0",
+  "description": "Claims the Epic Games Store's free games and DLC in your own signed-in Chrome. No dependencies, no remote code.",
+  "minimum_chrome_version": "120",
+  "permissions": ["storage", "alarms", "notifications"],
+  "host_permissions": [
+    "https://store.epicgames.com/*",
+    "https://store-site-backend-static-ipv4.ak.epicgames.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://store.epicgames.com/*"],
+      "js": ["content/page-logic.js", "content/epic.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Epic Free Games Claimer",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png",
+      "48": "icons/48.png",
+      "128": "icons/128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  }
+}
