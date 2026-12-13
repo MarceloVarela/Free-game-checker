@@ -2,19 +2,19 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Epic Free Games Claimer</title>
+  <title>Free Game Grabber</title>
   <link rel="stylesheet" href="popup.css">
 </head>
 <body>
   <header>
     <img src="../icons/32.png" alt="" width="20" height="20">
-    <h1>Epic Free Games</h1>
-    <span id="login" class="chip"></span>
+    <h1>Free Game Grabber</h1>
   </header>
+  <div id="logins" class="chips"></div>
 
   <div id="banner" class="banner" hidden>
     <p id="banner-text"></p>
-    <button id="login-btn" type="button">Log in to Epic</button>
+    <div id="banner-buttons" class="buttons"></div>
   </div>
 
   <section>
@@ -29,7 +29,7 @@
   </section>
 
   <section id="coming-section" hidden>
-    <h2>Coming next</h2>
+    <h2>Coming next on Epic</h2>
     <div id="coming" class="list"></div>
   </section>
 
@@ -42,6 +42,15 @@
   <details id="settings">
     <summary>Settings</summary>
     <form id="settings-form">
+      <fieldset class="stores">
+        <legend>Stores</legend>
+        <label><input type="checkbox" name="store-epic"> Epic Games</label>
+        <label><input type="checkbox" name="store-steam"> Steam</label>
+        <label><input type="checkbox" name="store-gog"> GOG</label>
+        <label><input type="checkbox" name="store-indiegala"> IndieGala</label>
+        <label><input type="checkbox" name="store-humble"> Humble <span class="dim">(tells you)</span></label>
+        <label><input type="checkbox" name="store-xbox"> Xbox <span class="dim">(tells you)</span></label>
+      </fieldset>
       <label class="row"><input type="checkbox" name="auto"> Claim automatically</label>
       <label class="row">Check every
         <select name="intervalHours">
@@ -51,11 +60,12 @@
           <option value="24">24 hours</option>
         </select>
       </label>
-      <label class="row">Your Epic account's country <select name="country"></select></label>
-      <label class="row"><input type="checkbox" name="claimDlc"> Also claim free DLC</label>
+      <label class="row">Your country <select name="country"></select></label>
+      <label class="row"><input type="checkbox" name="claimDlc"> Also claim free DLC (Epic, Steam)</label>
       <label class="row"><input type="checkbox" name="notifyClaimed"> Notify me when something is claimed</label>
-      <label class="row"><input type="checkbox" name="notifyElsewhere"> Tell me about free games my country doesn't get</label>
-      <p class="hint">Drop times come from Epic's feed; checks also run when Chrome starts.</p>
+      <label class="row"><input type="checkbox" name="notifyElsewhere"> Tell me about Epic games my country doesn't get</label>
+      <label class="row"><input type="checkbox" name="notifyManual"> Tell me about free games on Humble and Xbox</label>
+      <p class="hint">Your country picks Epic's and Xbox's regional lists and Steam's prices. Epic's drop times come from its feed; checks also run when Chrome starts.</p>
     </form>
   </details>
 

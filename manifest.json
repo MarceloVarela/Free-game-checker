@@ -1,14 +1,20 @@
 {
   "manifest_version": 3,
-  "name": "Epic Free Games Claimer (local)",
-  "short_name": "Epic Claimer",
-  "version": "1.0.0",
-  "description": "Claims the Epic Games Store's free games and DLC in your own signed-in Chrome. No dependencies, no remote code.",
+  "name": "Free Game Grabber",
+  "short_name": "Game Grabber",
+  "version": "2.0.0",
+  "description": "Claims free games and DLC on Epic, Steam, GOG and IndieGala in your own signed-in Chrome, and tells you about free ones on Humble and Xbox. No dependencies, no remote code.",
   "minimum_chrome_version": "120",
   "permissions": ["storage", "alarms", "notifications"],
   "host_permissions": [
     "https://store.epicgames.com/*",
-    "https://store-site-backend-static-ipv4.ak.epicgames.com/*"
+    "https://store-site-backend-static-ipv4.ak.epicgames.com/*",
+    "https://store.steampowered.com/*",
+    "https://www.gog.com/*",
+    "https://freebies.indiegala.com/*",
+    "https://www.indiegala.com/*",
+    "https://www.humblebundle.com/*",
+    "https://www.xbox.com/*"
   ],
   "background": {
     "service_worker": "background.js",
@@ -17,12 +23,32 @@
   "content_scripts": [
     {
       "matches": ["https://store.epicgames.com/*"],
-      "js": ["content/page-logic.js", "content/epic.js"],
+      "js": ["content/common.js", "content/page-logic.js", "content/epic.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://store.steampowered.com/*"],
+      "js": ["content/common.js", "content/store-logic.js", "content/steam.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://www.gog.com/*"],
+      "js": ["content/common.js", "content/store-logic.js", "content/gog.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://freebies.indiegala.com/*", "https://www.indiegala.com/*"],
+      "js": ["content/common.js", "content/store-logic.js", "content/indiegala.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://www.humblebundle.com/*"],
+      "js": ["content/common.js", "content/humble.js"],
       "run_at": "document_idle"
     }
   ],
   "action": {
-    "default_title": "Epic Free Games Claimer",
+    "default_title": "Free Game Grabber",
     "default_popup": "popup/popup.html",
     "default_icon": {
       "16": "icons/16.png",

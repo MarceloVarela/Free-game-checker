@@ -5,6 +5,7 @@ import { parseFeed } from '../lib/feed.js';
 import {
   HOUR, PAUSE_MAX_MS, PAUSE_MIN_MS, badgeFor, elsewhereToNotify, guessCountry, mergeCatalog,
   needsDropRecheck, nextDropAt, pickToClaim, randomPauseMs, signedOutNotice, waitingItems,
+  limitSignedOut, manualToNotify, signedOutStores,
 } from '../lib/policy.js';
 import { sanitizeSettings } from '../lib/state.js';
 
@@ -126,8 +127,8 @@ test('waiting items leave out done, not-for-you, elsewhere and no-page games', (
 
 test('badge', () => {
   assert.equal(badgeFor({ runActive: true }).text, '…');
-  assert.equal(badgeFor({ login: false, waitingCount: 1 }).text, '!');
-  assert.equal(badgeFor({ login: false, waitingCount: 0 }).text, '');
+  assert.equal(badgeFor({ signedOutWaiting: 1 }).text, '!');
+  assert.equal(badgeFor({ signedOutWaiting: 0 }).text, '');
   assert.equal(badgeFor({ problems: 1 }).text, '!');
   assert.equal(badgeFor({ newClaims: 2 }).text, '2');
   assert.equal(badgeFor({}).text, '');
@@ -140,14 +141,56 @@ test('country guess: time zone first, then the browser language', () => {
   assert.equal(guessCountry('Etc/UTC', 'en'), 'US');
 });
 
-test('pause between checkouts stays in 30-90 s', () => {
+test('pause between Epic checkouts stays in 30-90 s; the other stores wait 5-15 s', () => {
   assert.equal(randomPauseMs(() => 0), PAUSE_MIN_MS);
   assert.equal(randomPauseMs(() => 0.999999), PAUSE_MAX_MS);
+  assert.equal(randomPauseMs(() => 0, 'steam'), 5_000);
+  assert.equal(randomPauseMs(() => 0.999999, 'indiegala'), 15_000);
 });
 
 test('settings are cleaned of anything unexpected', () => {
-  assert.deepEqual(sanitizeSettings({ auto: 'yes', intervalHours: 7, country: 'br', claimDlc: false, extra: 1 }), {
-    auto: true, intervalHours: 6, country: '', claimDlc: false, notifyClaimed: true, notifyElsewhere: true,
+  assert.deepEqual(sanitizeSettings({ auto: 'yes', intervalHours: 7, country: 'br', claimDlc: false, extra: 1, stores: { steam: false, evil: true } }), {
+    auto: true, intervalHours: 6, country: '', claimDlc: false, notifyClaimed: true, notifyElsewhere: true, notifyManual: true,
+    stores: { epic: true, steam: false, gog: true, indiegala: true, humble: true, xbox: true },
   });
   assert.equal(sanitizeSettings({ country: 'BR', intervalHours: '12' }).intervalHours, 12);
+});
+
+test('every store in one queue: games before DLC, Epic first, manual stores never queued, stores you turned off skipped', () => {
+  const items = [
+    { key: 'steam:app/2', store: 'steam', kind: 'dlc', status: 'current', freeHere: true },
+    { key: 'humble:free-game', store: 'humble', kind: 'game', status: 'current', freeHere: true },
+    { key: 'indiegala:freebie', store: 'indiegala', kind: 'game', status: 'current', freeHere: true },
+    { key: 'steam:app/1', store: 'steam', kind: 'game', status: 'current', freeHere: true },
+    { key: 'p/epic-dlc', store: 'epic', kind: 'dlc', status: 'current', freeHere: true },
+    { key: 'p/epic-game', store: 'epic', kind: 'game', status: 'current', freeHere: true },
+    { key: 'gog:giveaway', store: 'gog', kind: 'game', status: 'current', freeHere: true },
+    { key: 'xbox:9TESTFREE001', store: 'xbox', kind: 'game', status: 'current', freeHere: true },
+  ];
+  assert.deepEqual(pickToClaim({ items }).map((i) => i.key),
+    ['p/epic-game', 'steam:app/1', 'gog:giveaway', 'indiegala:freebie', 'p/epic-dlc', 'steam:app/2']);
+  assert.deepEqual(pickToClaim({ items, stores: { steam: false } }).map((i) => i.key),
+    ['p/epic-game', 'gog:giveaway', 'indiegala:freebie', 'p/epic-dlc']);
+  assert.deepEqual(pickToClaim({ items, stores: { steam: false }, onlyKeys: ['steam:app/1'] }).map((i) => i.key), ['steam:app/1'], 'a pick ignores the switch');
+});
+
+test('a store you are signed out of gets one probe tab; the others are untouched', () => {
+  const picked = [
+    { key: 'p/a', store: 'epic' }, { key: 'steam:app/1', store: 'steam' }, { key: 'steam:app/2', store: 'steam' }, { key: 'p/b', store: 'epic' },
+  ];
+  assert.deepEqual(limitSignedOut(picked, { steam: false, epic: true }).map((i) => i.key), ['p/a', 'steam:app/1', 'p/b']);
+});
+
+test('signed-out stores with something waiting; Humble and Xbox told once', () => {
+  const items = [
+    { key: 'steam:app/1', store: 'steam', kind: 'game', status: 'current', freeHere: true },
+    { key: 'gog:x', store: 'gog', kind: 'game', status: 'current', freeHere: true },
+    { key: 'humble:h', store: 'humble', kind: 'game', status: 'current', freeHere: true },
+    { key: 'xbox:9TESTFREE001', store: 'xbox', kind: 'game', status: 'current', freeHere: true },
+  ];
+  const records = { 'gog:x': { result: 'owned' } };
+  assert.deepEqual(signedOutStores(items, records, { steam: false, gog: false, epic: false }), ['steam']);
+  assert.deepEqual(manualToNotify(items, {}, { 'humble:h': '2026-12-13T00:00:00Z' }).map((i) => i.key), ['xbox:9TESTFREE001']);
+  assert.deepEqual(manualToNotify(items, {}, {}, { xbox: false }).map((i) => i.key), ['humble:h']);
+  assert.deepEqual(waitingItems(items, {}).map((i) => i.key), ['steam:app/1', 'gog:x'], 'manual stores never wait on the extension');
 });

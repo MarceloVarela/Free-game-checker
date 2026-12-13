@@ -8,7 +8,7 @@
   globalThis.__epicClaimerLoaded = true;
 
   const EFG = globalThis.EFG;
-  const LOG = '[epic-claimer]';
+  const LOG = '[free-game-grabber]';
   const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
   const rand = (min, max) => min + Math.floor(Math.random() * (max - min + 1));
 
@@ -184,7 +184,7 @@
 
   async function main() {
     const login = await detectLogin();
-    const reply = await send({ type: 'hello', login, url: location.href });
+    const reply = await send({ type: 'hello', login, url: location.href, cloudflare: Boolean(globalThis.FGG?.isCloudflare?.()) });
     if (!reply?.claim) return;
     try {
       await claim(reply.job);

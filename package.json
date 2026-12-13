@@ -1,8 +1,8 @@
 {
-  "name": "epic-free-games-claimer",
-  "version": "1.0.0",
+  "name": "free-game-grabber",
+  "version": "2.0.0",
   "private": true,
-  "description": "A local Chrome extension that claims Epic Games Store free games and DLC. No dependencies.",
+  "description": "A local Chrome extension that claims free games on Epic, Steam, GOG and IndieGala, and tells you about free ones on Humble and Xbox. No dependencies.",
   "type": "module",
   "scripts": {
     "test": "node --test \"tests/*.test.mjs\""
